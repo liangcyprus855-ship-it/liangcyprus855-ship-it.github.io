@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <base href="../../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>从雨巷到婚礼 · 吴芳 / CGWANG</title>
+  <style>@view-transition { navigation: auto }</style>
+  <link rel="icon" type="image/svg+xml" href="assets/cgwang.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="details.css">
+  <link rel="stylesheet" href="index.css">
+  <script src="projects.js" defer></script>
+  <script src="films.js" defer></script>
+  <script src="collections.js" defer></script>
+  <script src="page-shell.js" defer></script>
+  <script src="details.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body data-page="work" class="page-work">
+  <header class="mast"></header>
+  <nav id="menu" inert></nav>
+  <main id="work">
+    <section class="stage" aria-label="Project gallery">
+      <div class="center-label">
+        <h1 aria-label="Work"><span>W</span><span>o</span><span>r</span><span>k</span></h1>
+        <p>scroll / drag</p>
+      </div>
+      <div id="board"></div>
+    </section>
+    <section class="catalogue">
+      <div class="intro">
+        <h1>Work</h1>
+        <p>我是吴芳，商业摄影师、AI 视觉制作人。这里有我的 37 件图像作品和 10 部短片，从海边与林间的时尚摄影，到广告、剧情和动画。</p>
+      </div>
+      <div class="list">
+        <div class="mask"></div>
+        <div id="works"></div>
+      </div>
+    </section>
+  </main>
+  <main id="detail" hidden></main>
+  <footer></footer>
+  <aside class="promotion" aria-label="浏览作品">
+    <button class="preview" type="button" data-catalog aria-label="浏览全部作品"></button>
+    <button class="buy" type="button" data-catalog><span>作品索引　47</span><span>All Works</span></button>
+  </aside>
+  <dialog class="catalog-dialog" aria-label="作品索引">
+    <div class="catalog-head">
+      <div><strong>作品索引</strong><span id="catalog-count"></span></div>
+      <button class="catalog-close" aria-label="关闭索引"></button>
+    </div>
+    <nav id="filters" aria-label="按类别查看"></nav>
+    <div id="catalog-grid"></div>
+  </dialog>
+</body>
+</html>

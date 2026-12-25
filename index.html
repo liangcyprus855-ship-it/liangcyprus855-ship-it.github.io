@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>CGWANG® — 吴芳 · 商业视觉与 AI 影像</title>
+  <link rel="icon" type="image/svg+xml" href="assets/cgwang.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="contacts.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="projects.js" defer></script>
+  <script src="films.js" defer></script>
+  <script src="collections.js" defer></script>
+  <script src="feed-data.js" defer></script>
+  <script src="page-shell.js" defer></script>
+  <script src="contacts.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body class="page-home" data-page="home">
+  <header class="mast"></header>
+  <nav id="menu" inert></nav>
+  <main>
+    <section class="hm-hero">
+      <div class="hm-intro"><p>— 我是吴芳，商业视觉制作人、AIGC 工作流架构师。我从商业摄影做起，曾负责汽车品牌短视频的策划与拍摄。现在，我在自己的工作室制作产品视觉、AI 短剧和品牌短片，也开发自动剪辑与渲染工具。</p></div>
+      <a class="hm-deck" data-page="work" data-cursor="arrow" href="./work/" aria-label="查看吴芳的全部作品">
+        <span><img src="assets/pieces/54.webp" alt=""></span>
+        <span><img src="assets/pieces/31-sm.webp" alt=""></span>
+        <span><img src="assets/pieces/41.webp" alt=""></span>
+        <span><img fetchpriority="high" src="assets/pieces/37.webp" alt="灯笼果与红绳，吴芳的产品视觉作品"></span>
+      </a>
+      <div class="hm-wordmark"><h1><svg viewBox="0 0 1177 229" role="img" aria-label="CGWANG®"><text x="-7" y="224" font-weight="800" font-size="300" letter-spacing="-15" textLength="1182" lengthAdjust="spacingAndGlyphs">CGWANG®</text></svg></h1><strong>© 2021-26</strong></div>
+    </section>
+    <section class="hm-story">
+      <h2>一束光从哪里来，落在什么地方，决定了瓶身的质感、人物的神情，也决定了一个故事从哪里开始。</h2>
+      <div class="hm-copy">
+        <p>我从商业摄影做起。在影棚里，我需要判断一块反光板该挪多远，一条高光该落在瓶身的哪一侧。后来做汽车品牌的新媒体运营，我把这些经验带进展厅，负责选题、脚本、拍摄和剪辑，和团队一起反复打磨短视频开头的三秒钟。</p>
+        <p>2024 年 6 月，我创办了多媒体与 AI 内容工作室。现在，我用 Flux 和 ComfyUI 控制产品轮廓与光影，用 Runway、Kling 制作短剧镜头，在 DaVinci Resolve 里剪辑调色。我也用 Python 和 Remotion 把配音、字幕、批量渲染连起来，让同一套素材适应不同的发布场景。</p>
+      </div>
+    </section>
+    <section class="hm-reel" aria-label="动态作品选辑">
+      <div class="hm-ticker" aria-hidden="true"><div>Ideas in Motion. Ideas in Motion. Ideas in Motion. Ideas in Motion. </div><div>Ideas in Motion. Ideas in Motion. Ideas in Motion. Ideas in Motion. </div></div>
+      <button type="button" aria-label="播放作品选辑" aria-pressed="false"><img src="assets/pieces/49.webp" loading="lazy" alt="向旷野去"><i></i></button>
+    </section>
+    <section class="hm-split hm-services">
+      <div class="hm-side"><h2>My Services</h2><p>从一张产品图到一组短片，我可以和你一起选定适合的制作方式。</p><a data-page="contact">Get Started</a></div>
+      <div class="hm-service-list"></div>
+    </section>
+    <section class="hm-count">
+      <div class="hm-title-row"><h2>CGWANG®<br>In Numbers</h2><div><p>我把不同题材和不同版本的作品整理在这里，方便你沿着同一条线索往下看。</p><a data-page="work">Explore Work</a></div></div>
+      <div class="hm-numbers">
+        <div class="hm-fixed" aria-hidden="true"></div>
+        <div class="hm-stat"><h3>09<br>视觉系列</h3><p>从礁岸、森林里的时尚影像，到红瓶静物、儿童护手霜和家居品牌，我用九组作品记录不同材质、颜色和环境里的光。</p><a class="hm-button" href="#hm-series">查看系列</a></div>
+        <div class="hm-stat"><h3>18<br>组版本对照</h3><p>同一次拍摄，换一个裁切、一次调色，画面重心就会移动。进入作品详情，可以打开大图，在两个版本之间切换。</p><a class="hm-button" data-art="17">查看版本</a></div>
+        <div class="hm-stat"><h3>47<br>件个人作品</h3><p>37 件图像作品与 10 部短片，涵盖摄影、品牌设计、广告、剧情和动画。每件作品都有独立的项目介绍和画面解析。</p><a class="hm-button" data-page="work">全部作品</a></div>
+      </div>
+    </section>
+    <section class="hm-series" id="hm-series">
+      <div><h2>Selected<br>Series</h2><p>同一主题下，光线、景别与视角的变化。</p><a data-page="work">My Work</a></div>
+      <div class="hm-series-list"></div>
+    </section>
+    <section class="hm-founder">
+      <div><h2>The Founder</h2><p>我是吴芳。2021 年开始做商业摄影与视觉研发，后来负责汽车品牌短视频制作。如今，我在自己的工作室里做商业视觉、AI 短剧和自动化视频制作，也将摄影中的光比、构图和色彩经验整理成课程。</p><a class="hm-button" data-page="studio">Meet Wu Fang</a></div>
+      <a data-page="studio" data-cursor="arrow" aria-label="吴芳的个人简介"><img src="assets/studio/03.webp" loading="lazy" alt="吴芳"><img src="assets/studio/01.webp" loading="lazy" alt=""></a>
+      <a data-page="studio" data-cursor="arrow" aria-label="吴芳的工作经历"><img src="assets/studio/05.webp" loading="lazy" alt="吴芳挥手致意"><img src="assets/studio/06.webp" loading="lazy" alt=""></a>
+    </section>
+    <section class="hm-tools">
+      <div class="hm-tools-title"><h2>My Toolkit</h2><p>从第一张参考图，到最后一次渲染，我使用的创作工具。</p></div>
+      <div class="hm-tools-grid"><b>ComfyUI</b><b>FLUX</b><b>Midjourney</b><b>Kling</b><b>Runway</b><b>Python</b><b>React</b><b>Remotion</b><b>DaVinci<br>Resolve</b><b>After Effects</b><b>Playwright</b><b>TypeScript</b></div>
+      <a class="hm-wide" data-art="50" data-cursor="arrow"><img loading="lazy" src="assets/pieces/50.webp" alt="日光会客厅"></a>
+    </section>
+    <section class="hm-process">
+      <h2>The Process</h2><p>在 AI 短剧和品牌短片中，我把制作分成四个阶段。</p>
+      <div class="hm-timeline"><div></div><b>Discovery</b><b>Strategy</b><b>Design &amp; Build</b><b>Launch &amp; Beyond</b></div>
+      <div class="hm-phases">
+        <article><h3>Discovery</h3><p>先明确观众、平台和时长。从脚本里找出最值得被看见的动作，按镜头拆分场景与道具。</p></article>
+        <article><h3>Strategy</h3><p>确定人物、服装和主光方向。用一组关键帧讨论视觉方向，再把选定的参考图放进分镜表。</p></article>
+        <article><h3>Design &amp; Build</h3><p>用 ComfyUI 细化画面，制作动态镜头，逐一衔接动作、视线和人物位置，再加入声音。</p></article>
+        <article><h3>Launch &amp; Beyond</h3><p>剪辑、调色、校对字幕。按横竖屏导出成片，把可复用的镜头和字幕模板留下来。</p></article>
+      </div>
+    </section>
+    <section class="hm-slider" aria-label="作品轮播">
+      <div><h2>Project stories</h2><p>五件作品，五个让我决定按下快门的瞬间。</p></div>
+      <div class="hm-slides">
+        <div class="hm-controls"><button type="button" aria-label="上一件">‹</button><button type="button" aria-label="下一件">›</button></div>
+        <strong aria-hidden="true"></strong><a class="hm-slide-img" data-cursor="arrow"><img loading="lazy" alt=""></a>
+        <div aria-live="polite"><p></p><a></a><small></small></div>
+        <div class="hm-dots"></div>
+      </div>
+    </section>
+    <section class="hm-plans">
+      <div class="hm-plan-side">
+        <div><h2>Projects</h2><div class="hm-switch"><button type="button" aria-pressed="true">制作内容</button><button type="button" aria-pressed="false">工具流程</button></div></div>
+        <p>我曾为工作室搭建三套制作工具。你可以切换查看每个项目的制作内容和所用技术。</p>
+        <p>有类似的项目需求？<br>欢迎和我聊聊。</p><a data-page="contact">Let’s Talk</a>
+      </div>
+      <div class="hm-plan-list"></div>
+    </section>
+    <section class="contact-notes"></section>
+    <section class="contact-talk"></section>
+    <section class="hm-faq hm-split">
+      <div class="hm-side"><h2>Questions, answered.</h2><p>关于摄影、AI 影像和制作流程，一些在合作前常被问到的问题。</p><a data-page="studio">About Me</a></div>
+      <div class="hm-answers">
+        <details open><summary>开始一个项目，需要准备什么？</summary><p>告诉我想给谁看、会在哪里展示、什么时候交付。产品照片、脚本或一张喜欢的参考图都可以成为起点。第一次沟通后，再一起确定画幅、数量和制作顺序。</p></details>
+        <details><summary>怎样让一组产品图保持一致？</summary><p>以真实的产品图为依据，先固定轮廓、比例、标签和材质，再逐张调整背景和反光。最后把整组图并排检查，找出不协调的色温与光比。</p></details>
+        <details><summary>短片的制作周期怎么确定？</summary><p>先拆分镜头，统计角色、场景和需要单独制作的动作。确认关键帧后，再安排视频生成、剪辑、配音、调色与修改时间。</p></details>
+        <details><summary>只有一个初步想法也可以吗？</summary><p>可以。先说说希望观众看完记住什么。我会把它整理成一个具体场景，再从构图、色彩和镜头节奏三个方向讨论。</p></details>
+        <p>还有其他问题？欢迎告诉我你的想法。</p><a class="hm-button" data-page="contact">Ask a question</a>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+</html>

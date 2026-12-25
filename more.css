@@ -1,0 +1,37 @@
+.legal-copy {padding:200px 20px 80px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+.legal-copy>* {grid-column:3/span 6;margin-inline:20px}
+.legal-copy header {grid-row:1}
+.legal-copy h1 {font-size:104px;line-height:1;letter-spacing:-.05em}
+.legal-copy p {color:#444;line-height:1.75;margin-top:32px;text-wrap:pretty}
+.legal-copy header p {font-size:20px}
+.legal-copy aside {grid-row:1/3;grid-column:1/3;position:sticky;top:calc(100svh - 89px);font-size:14px;color:#888;line-height:1.7}
+.legal-copy time {color:#111}
+.legal-copy section {max-width:430px;margin-top:120px}
+.legal-copy h2 {font-size:32px;line-height:1.3;letter-spacing:-.015em}
+.legal-copy a,.missing a {display:inline-block;font-size:26px;letter-spacing:-.02em;margin-top:18px}
+.legal-copy a {margin-top:100px}
+.missing {text-align:center;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px}
+.missing h1 {font-size:min(39.7vw,64vh);line-height:.85;letter-spacing:-.06em;margin-left:-.045em;font-weight:800}
+.missing span {display:block;background:linear-gradient(115deg,#effbff 10%,#6bc7ef 42%,#e8f6fb 70%,#a1e9fb);background-size:180% 100%;background-clip:text;color:transparent;animation:color-drift 4s ease-in-out alternate infinite}
+.missing p {margin-top:36px;color:#888;font-size:14px;line-height:1.7}
+@keyframes color-drift {to{background-position:100% 0}}
+@media(min-width:1600px){
+ .legal-copy h1 {font-size:120px}
+ .legal-copy h2 {font-size:36px}
+}
+@media(max-width:1199.98px){
+ .legal-copy {display:block;margin:auto;width:calc((100% - 30px) / 1.5);padding:160px 15px 0}
+ .legal-copy>* {margin-inline:0}
+ .legal-copy h1 {font-size:80px}
+ .legal-copy aside {position:static;margin-top:40px}
+ .legal-copy section {margin-top:80px}
+}
+@media(max-width:809.98px){
+ .legal-copy {width:auto;padding:120px 20px 0}
+ .legal-copy h1 {font-size:min(17vw,64px)}
+ .legal-copy h2 {font-size:28px}
+ .missing h1 {font-size:47vw}
+ .missing a,.legal-copy a {font-size:24px}
+}
+
+.legal-copy .privacy-provider {display:inline;font:inherit;margin:0;letter-spacing:inherit;text-decoration:underline}

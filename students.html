@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>学生作品 · Students / CGWANG</title>
+  <style>@view-transition { navigation: auto }</style>
+  <link rel="icon" type="image/svg+xml" href="assets/cgwang.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="details.css">
+  <link rel="stylesheet" href="index.css">
+  <script src="projects.js" defer></script>
+  <script src="films.js" defer></script>
+  <script src="collections.js" defer></script>
+  <script src="page-shell.js" defer></script>
+  <script src="details.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body data-page="students" class="page-work">
+  <header class="mast"></header>
+  <nav id="menu" inert></nav>
+  <main id="work">
+    <section class="stage" aria-label="学生作品画廊">
+      <div class="center-label">
+        <h1 aria-label="Students"><span>S</span><span>t</span><span>u</span><span>d</span><span>e</span><span>n</span><span>t</span><span>s</span></h1>
+        <p>学生作品　/　scroll &amp; drag</p>
+      </div>
+      <div id="board"></div>
+    </section>
+    <section class="catalogue">
+      <div class="intro">
+        <h1>Students</h1>
+        <p>学生作品选集，收录 11 部短片。跟着两只猫去川西，和挑担少年一起跃上龙背，再走进一座多出一道影子的戏台。</p>
+      </div>
+      <div class="list">
+        <div class="mask"></div>
+        <div id="works"></div>
+      </div>
+    </section>
+  </main>
+  <main id="detail" hidden></main>
+  <footer></footer>
+  <aside class="promotion" aria-label="浏览作品">
+    <button class="preview" type="button" data-catalog aria-label="浏览全部学生作品"></button>
+    <button class="buy" type="button" data-catalog><span>学生作品　11</span><span>All Films</span></button>
+  </aside>
+  <dialog class="catalog-dialog" aria-label="作品索引">
+    <div class="catalog-head">
+      <div><strong>学生作品</strong><span id="catalog-count"></span></div>
+      <button class="catalog-close" aria-label="关闭索引"></button>
+    </div>
+    <nav id="filters" aria-label="按类别查看"></nav>
+    <div id="catalog-grid"></div>
+  </dialog>
+</body>
+</html>

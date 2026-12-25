@@ -1,0 +1,174 @@
+/* The form and the two previews share the same six-column layout on Home and Contact. */
+.contact-talk,.contact-profile,.contact-notes {
+  --ct-gutter:20px;
+  --ct-top:200px;
+  --ct-sticky:80px;
+  --ct-title:160px;
+  --ct-secondary:104px;
+  --ct-label:26px;
+  --ct-gap:80px;
+  --ct-line-gap:20px;
+}
+.contact-talk,.contact-notes {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  padding-inline:var(--ct-gutter);
+  align-items:start;
+}
+.ct-aside {
+  position:sticky;top:0;
+  grid-column:1;
+  height:100vh;height:100svh;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  gap:64px;padding:0 var(--ct-gutter) 40px;
+}
+.ct-aside p {font-size:14px;line-height:1.7;color:#757575;text-wrap:pretty}
+.contact-talk .ct-aside p {max-width:160px}
+.ct-link {
+  position:relative;
+  display:inline-flex;align-items:center;
+  gap:22px;
+  padding:2px 0;
+  overflow:clip;
+  color:#000;
+  font-size:var(--ct-label);line-height:1.4;
+  font-weight:500;letter-spacing:-.01em;
+}
+.ct-link::after {
+  content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor;
+  transform-origin:0 50%;transform:scaleX(0);
+  transition:transform .5s var(--wipe);
+}
+.ct-link svg {width:18px;flex:none}
+.ct-link svg:first-child {position:absolute;left:-40px}
+.ct-link>* {transition:transform .5s var(--wipe)}
+.ct-link:is(:hover,:focus-visible)::after {transform:scaleX(1)}
+.ct-link:is(:hover,:focus-visible)>* {transform:translateX(40px)}
+.ct-column {grid-row:1;grid-column:2/span 3;min-width:0;padding:var(--ct-top) var(--ct-gutter) 40px}
+.contact-talk .ct-heading {
+  font-family:"Inter Display",sans-serif;
+  font-weight:800;font-size:var(--ct-title);letter-spacing:-.05em;line-height:1;
+  width:max-content;max-width:calc(100vw - 2 * var(--ct-gutter));
+  margin:0 0 120px;
+}
+.ct-form {display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:var(--ct-gap);font-size:20px;line-height:1.6}
+.ct-line {display:flex;align-items:center;flex-wrap:wrap;gap:var(--ct-line-gap) 6px;width:100%}
+.ct-line .ct-stop {width:10px}
+.ct-form :is(input,textarea,select),.ct-select {
+  width:min(100%,440px);height:68px;
+  padding:18px;border:none;border-radius:0;
+  margin:0;min-width:0;
+  font:inherit;line-height:32px;
+  background:#f7f7f7;color:#000;
+  transition:background-color .22s;
+}
+.ct-form textarea {width:100%;height:240px;resize:vertical}
+.ct-form :is(input,textarea)::placeholder {color:#999;opacity:1}
+.ct-select {width:min(100%,240px);position:relative;padding:0}
+.ct-select.ct-start {width:min(100%,480px)}
+.ct-select::after {
+  content:"";position:absolute;right:22px;top:calc(50% - 6px);
+  width:6px;height:6px;
+  border:solid #999;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+  pointer-events:none;
+}
+.ct-form select {width:100%;appearance:none;cursor:pointer;padding-right:40px}
+.ct-form select:invalid {color:#999}
+.ct-form option {color:#000}
+.ct-form :is(input,textarea,select):focus {background:#f1f1f1;outline:1px solid #111;outline-offset:-1px}
+.ct-send {width:100%;min-width:0;display:grid;gap:8px}
+.ct-disclosure {font-size:14px;color:#666;line-height:1.7}
+.ct-email {color:#111;border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+.ct-email:hover {opacity:.65}
+.ct-status {font-size:16px;line-height:1.7;text-wrap:pretty;margin-block:8px}
+.ct-status:empty {margin-block:4px}
+.ct-submit:disabled {background:#424242;cursor:default}
+.ct-submit {
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  width:200px;padding:8px 14px 8px 18px;
+  background:black;color:white;border-radius:999px;
+  font-size:20px;font-weight:500;line-height:32px;
+  overflow:clip;
+}
+.ct-submit svg {width:16px;flex:none}
+.ct-submit:is(:hover,:focus-visible) svg {animation:arrow .5s ease-in-out}
+/* Parallax photograph with the profile set two gutters into the right half. */
+.contact-profile {padding:120px 40px 0}
+.ct-mask {height:var(--ct-sticky);background:#fff;position:sticky;top:0;z-index:2;pointer-events:none}
+.ct-profile-grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:0 calc(-1 * var(--ct-gutter));align-items:center;position:relative}
+.ct-parallax {grid-area:1 / 1 / 2 / -1;align-self:stretch;min-height:max(100svh,660px);margin:0 var(--ct-gutter);position:relative;overflow:clip}
+.ct-parallax img {position:absolute;inset:0;width:100%;height:calc(100% + 300px);object-fit:cover;object-position:45% 50%;will-change:transform}
+.ct-profile-card {position:relative;grid-area:1 / 7 / 2 / 12;display:grid;gap:56px;margin:0 var(--ct-gutter);padding:56px;background:white}
+.ct-profile-card dt {font-size:14px;font-weight:700;line-height:1.6;letter-spacing:.02em;color:#999;text-transform:uppercase}
+.ct-profile-card dd {display:grid;justify-items:start;gap:4px;margin:8px 0 0;font-size:var(--card-title);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.ct-profile-card a,.ct-note h3 {background:linear-gradient(currentColor,currentColor) left bottom/0% 2px no-repeat;transition:background-size .5s var(--wipe)}
+.ct-profile-card a:is(:hover,:focus-visible),.ct-note:is(:hover,:focus-visible) h3 {background-size:100% 2px}
+
+/* Studio Notes */
+.contact-notes .ct-column {grid-column:2/span 4}
+.contact-notes .ct-notes-title {font-family:"Inter Display",sans-serif;font-weight:700;font-size:var(--ct-secondary);line-height:1;letter-spacing:-.04em;margin:0}
+.ct-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.ct-note {display:block;min-width:0}
+.ct-crop {overflow:clip;aspect-ratio:1856/2464}
+.ct-crop img {width:100%;height:100%;object-fit:cover;transition:transform .6s var(--spring)}
+.ct-note:is(:hover,:focus-visible) img {transform:scale(1.08)}
+.ct-note-text {width:90%;margin-top:32px}
+.ct-date {font-size:14px;line-height:1.7;color:#999}
+.ct-note h3 {width:fit-content;font-size:var(--ct-label);font-weight:700;letter-spacing:-.01em;line-height:1.4;margin:12px 0 8px}
+.ct-intro {font-size:16px;line-height:1.6;color:#444;text-wrap:pretty}
+
+@media(min-width:1600px) {
+  .contact-talk,.contact-notes {--ct-title:200px;--ct-secondary:120px;--ct-label:28px}
+}
+@media(max-width:1199.98px) {
+  .contact-talk,.contact-profile,.contact-notes {
+    --ct-gutter:15px;--ct-top:160px;--ct-sticky:72px;
+    --ct-title:120px;--ct-secondary:80px;--ct-label:25px;
+    --ct-gap:72px;--ct-line-gap:16px
+  }
+  .ct-aside {display:none}
+  .ct-column {grid-column:2/span 4;padding-bottom:0}
+  .contact-talk .ct-heading {margin-bottom:80px}
+  .contact-profile {padding:80px 30px 0}
+  .ct-profile-grid {row-gap:64px}
+  .ct-parallax {min-height:640px}
+  .ct-parallax img {height:calc(100% + 200px)}
+  .ct-profile-card {grid-area:2 / 3 / 3 / 11;gap:48px;padding:0}
+  .ct-profile-card dd {font-size:25px;line-height:1.4}
+  .contact-notes .ct-column {padding-bottom:30px}
+  .ct-cards {grid-template-columns:1fr}
+  .ct-cards .ct-note:nth-child(n+2) {display:none}
+  .ct-crop {max-height:100svh}
+}
+@media(max-width:809.98px) {
+  .contact-talk,.contact-profile,.contact-notes {
+    --ct-gutter:10px;--ct-top:120px;--ct-sticky:64px;
+    --ct-title:min(80px,calc((100vw - 40px)*.24));--ct-secondary:64px;
+    --ct-label:24px;--ct-gap:64px;
+  }
+  .contact-talk,.contact-notes {grid-template-columns:1fr;grid-auto-columns:minmax(0,1fr)}
+  .contact-talk .ct-column,.contact-notes .ct-column {grid-column:1;grid-row:1}
+  .contact-talk .ct-heading {margin-bottom:64px}
+  .ct-form :is(input,textarea),.ct-select,.ct-select.ct-start {width:95%}
+  .ct-line .ct-stop {width:7px}
+  .ct-submit {width:100%}
+  .ct-disclosure {max-width:100%}
+  .ct-email {display:block;width:fit-content}
+  .contact-profile {padding:40px 20px 0}
+  .ct-parallax {min-height:480px}
+  .ct-parallax img {height:100%;will-change:auto}
+  .ct-profile-card {grid-column:1/-1}
+  .ct-profile-card dd {font-size:24px}
+  .contact-notes .ct-column {padding-bottom:20px}
+  .contact-notes .ct-aside {display:flex;position:static;grid-row:2;height:auto;gap:32px;padding:40px 10px 20px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .ct-reveal {opacity:0;transition:opacity .65s ease,translate .8s var(--spring)}
+  .ct-reveal:not(.ct-shown) {translate:0 22px}
+  .ct-reveal.ct-shown {opacity:1}
+  .ct-crop.ct-reveal {translate:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.6,0,.4,1)}
+  .ct-crop.ct-shown {clip-path:inset(0);opacity:1}
+  .ct-aside.ct-reveal {transition-delay:.2s}
+  .ct-form {animation:ct-appear .8s var(--spring) .15s backwards}
+  @keyframes ct-appear {from{opacity:0;translate:0 18px}}
+}

@@ -1,0 +1,204 @@
+@font-face{font-family:"Inter Display";font-weight:500;src:url(assets/fonts/InterDisplay-500.woff2)}
+@font-face{font-family:"Inter Display";font-weight:700;src:url(assets/fonts/InterDisplay-700.woff2)}
+@font-face{font-family:"Inter Display";font-weight:800;src:url(assets/fonts/InterDisplay-800.woff2)}
+@font-face{font-family:"Inter Display";font-weight:900;src:url(assets/fonts/InterDisplay-900.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/fonts/Inter-600.woff2)}
+@font-face{font-family:Aspekta;font-weight:100 1000;src:url(assets/fonts/Aspekta.woff2)}
+:root {
+  --spring:linear(0,.079 5%,.236 10%,.403 15%,.551 20%,.671 25%,.764 30%,.883 40%,.944 50%,.974 60%,.988 70%,.995 80%,1);
+  --wipe:cubic-bezier(.8,0,.2,1);
+  --card-title:24px;
+  --foot-date:28px;
+}
+* {box-sizing:border-box}
+html,body {margin:0;background:#fff;color:#000;overscroll-behavior-x:none}
+html {font-family:"Inter Display","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body {font-weight:500}
+h1,h2,h3,h4,h5,h6,figure,p {margin:0}
+a {text-decoration:none;color:inherit}
+button,input {color:inherit;font:inherit;border:none;padding:0;background:none}
+button {cursor:pointer}
+img {display:block}
+[hidden] {display:none !important}
+::selection {background:#000;color:#fff}
+
+/* Navigation */
+.mast {
+  position:fixed;inset:0 0 auto;z-index:12;display:flex;align-items:center;
+  justify-content:space-between;padding:22px 10px 0;pointer-events:none;
+  color:white;mix-blend-mode:difference
+}
+.mast a,.mast button {pointer-events:auto}
+.brand {font-size:20px;font-weight:800;line-height:1.6;padding-inline:10px}
+.brand span {font-feature-settings:"ss13"}
+.wide-nav {display:none}
+#toggle,.directory h2,.credits {font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1.6;text-transform:uppercase}
+#toggle {padding-inline:10px}
+#menu {
+  display:flex;position:fixed;inset:0;background:#000;color:white;z-index:11;
+  flex-direction:column;justify-content:center;align-items:center;
+  transform:translateY(-100%);visibility:hidden
+}
+#menu a {height:80px;display:flex;align-items:center;overflow:clip;font-size:44px;font-weight:700;line-height:1.2;letter-spacing:-.03em}
+#menu span {display:block}
+#menu:not([inert]) {transform:none;visibility:visible}
+html:has(#menu:not([inert])) {overflow:hidden}
+.roll {display:inline-flex;white-space:pre;clip-path:inset(0 -8px)}
+.roll > span {display:block;position:relative;transition:transform .48s var(--wipe) var(--d)}
+.roll > span::after {content:attr(data-char);position:absolute;top:100%;left:0}
+a:hover .roll > span {transform:translateY(-100%)}
+
+/* The large-screen stage remains independent of the document scroll position. */
+.stage {display:none}
+.center-label {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content}
+.center-label h1 {
+  font-weight:800;font-size:240px;line-height:1.1;letter-spacing:-.05em;
+  padding-right:16px;white-space:nowrap;overflow:clip
+}
+.center-label h1 span,.caption span {display:inline-block;animation:letter .6s var(--spring) backwards}
+.center-label h1 span {animation-delay:1s}
+.center-label h1 span:nth-child(2) {animation-delay:1.025s}
+.center-label h1 span:nth-child(3) {animation-delay:1.05s}
+.center-label h1 span:nth-child(4) {animation-delay:1.075s}
+.center-label p {font-size:26px;letter-spacing:-.01em;line-height:1.4;text-align:right;animation:fade .6s cubic-bezier(.44,0,.56,1) 1.6s backwards}
+@keyframes letter {from{transform:translateY(var(--start,300px))}}
+@keyframes fade {from{opacity:0}}
+#board {position:absolute;inset:0;overflow:clip}
+.tile {position:absolute;top:0;left:0;overflow:clip;display:block;color:white;outline-offset:-3px;cursor:pointer}
+.tile img {width:100%;height:100%;object-fit:cover;transition:transform .6s var(--spring);pointer-events:none}
+.tile:is(:hover,:focus-visible) img {transform:scale(1.2)}
+.caption {position:absolute;left:24px;right:24px;bottom:24px;display:none;overflow:clip;font-size:42px;letter-spacing:-.025em;line-height:1.2;font-weight:700;--start:200px}
+.caption b {font-weight:inherit;white-space:nowrap}
+.caption span {animation-delay:var(--d)}
+.tile:is(:hover,:focus-visible) .caption {display:block}
+.stage.dragging,.stage.dragging .tile {cursor:grabbing}
+.cursor {position:fixed;pointer-events:none;z-index:15;top:0;left:0;display:none}
+.cursor.show {display:block}
+.cursor::before {content:"";position:absolute;inset:-60px;width:120px;height:120px;border-radius:50%;background:black;transform:scale(.166667);transition:transform .4s var(--spring)}
+.cursor svg {display:block;position:absolute;left:-16px;top:-16px;width:32px;opacity:0;transition:opacity .18s}
+.cursor.large::before {transform:none}
+.cursor.large svg {opacity:1}
+.cursor.off::before {transform:scale(0)}
+
+/* Narrow screens use a single ordered column. */
+.catalogue {padding-top:120px;width:calc(100% - 20px);margin:auto}
+.intro {padding-inline:15px}
+.intro h1 {font-size:80px;line-height:1;font-weight:800;letter-spacing:-.05em}
+.intro p,.summary,.newsletter p {font-size:16px;line-height:1.6;color:#444}
+.intro p {margin-top:16px;text-wrap:balance;max-width:480px;line-height:1.85}
+.mask {position:sticky;top:0;height:72px;z-index:1;background:white}
+#works {display:grid;gap:80px;padding-inline:10px}
+.entry {display:block;min-width:0}
+.entry img {width:100%;height:auto;object-fit:contain;clip-path:inset(0 100% 0 0)}
+.entry img.revealed {clip-path:inset(0);transition:clip-path 1.2s cubic-bezier(.6,0,.4,1)}
+.entry h2,.directory a {font-size:var(--card-title);font-weight:700;line-height:1.4;letter-spacing:-.01em}
+.entry h2 {margin:32px 0 8px;width:90%}
+.summary {width:96%;max-width:640px;line-height:1.9}
+
+/* Footer */
+footer {padding:160px 30px 64px}
+.signature {display:flex;align-items:flex-start;gap:30px;margin-left:-5px}
+.signature svg {flex:1;min-width:0;overflow:visible;display:block}
+.signature p {font-weight:800;font-size:240px;letter-spacing:-.035em;line-height:.75;white-space:nowrap}
+.signature > span {font-size:var(--foot-date);font-weight:700;letter-spacing:-.01em;line-height:1.3;white-space:nowrap}
+.footer-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px 30px;margin-block:80px}
+.newsletter {grid-column:1/-1;display:flex;flex-direction:column;gap:40px;justify-content:space-between}
+.newsletter p {max-width:400px;white-space:pre-wrap}
+.newsletter form {position:relative;max-width:480px;padding:18px;background:#f7f7f7}
+.newsletter input {width:100%;display:block;font:700 16px/1.6 "Inter Display",sans-serif;padding-right:28px;outline:none}
+.newsletter input::placeholder {opacity:1;color:#999}
+.newsletter form:focus-within {box-shadow:inset 0 0 0 1px #111}
+.newsletter button {position:absolute;right:16px;top:50%;transform:translateY(-50%);height:40px;width:24px;overflow:clip}
+.newsletter svg {width:24px;display:block}
+.newsletter button:hover svg {animation:arrow .5s ease-in-out}
+.newsletter output {position:absolute;top:calc(100% + 8px);left:0;color:#444;font-size:14px}
+@keyframes arrow {45%{transform:translateX(120%)}46%{transform:translateX(-120%)}}
+.directory {display:flex;align-items:start;flex-direction:column;gap:8px}
+.directory h2 {color:#999;margin:0 0 16px}
+.directory a {position:relative;max-width:100%;overflow-wrap:break-word}
+.directory a::after {content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--wipe)}
+.directory a:hover::after {transform:none}
+.credits {display:grid;gap:16px;color:#999}
+.credits a {color:#000;line-height:1.15;display:inline-block}
+.credits .roll {vertical-align:top}
+@media (max-width:455px) {
+  footer::before {content:"";display:block;height:52px;position:sticky;top:0;margin-top:-52px;background:white;z-index:1}
+  .signature {align-items:center}
+  .footer-links {grid-template-columns:minmax(0,1fr) minmax(0,1.52fr);column-gap:20px}
+  .directory a {font-size:clamp(16px,calc(8vw - 7.2px),24px)}
+  .credits > div {line-height:1.6}
+}
+
+/* Floating work index */
+.promotion {position:fixed;bottom:20px;right:20px;width:140px;z-index:9;color:white}
+.preview,.buy {outline:1px solid #0000000a;position:relative;width:138px;margin:0 1px 1px;overflow:clip;border-radius:9px}
+.preview {display:none;height:101px;margin-bottom:4px;box-shadow:0 1px 2px -1px #0003,0 2px 6px -3px #0002;animation:rise .6s var(--spring) 1s backwards}
+.preview img {width:100%;height:100%;object-fit:cover}
+.buy {display:block;height:36px;background:#252525;font:600 13px/22.1px Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.005em;animation:rise .6s var(--spring) 1.2s backwards}
+.buy span {position:absolute;inset:0;display:grid;place-items:center;transition:transform .4s var(--spring)}
+.buy span+span {transform:translateY(40px)}
+@keyframes rise {from{opacity:0;transform:translateY(20px)}}
+@media (min-width:810px) {
+  :root {--card-title:25px;--foot-date:30px}
+  .mast {padding:27px 15px 0}
+  #toggle,.brand {padding-inline:15px}
+  #menu a {font-size:54px}
+  .catalogue {padding-top:160px;width:calc((100% - 30px) / 1.5)}
+  .intro h1 {font-size:120px}
+  #works {gap:120px;padding-inline:15px}
+  .entry img {max-height:780px}
+}
+@media (min-width:1200px) {
+  :root {--card-title:32px;--foot-date:32px}
+  html:has(body.page-work:not(.project)) {overflow:hidden}
+  .mast {padding:32px 20px 0}
+  .mast {transform-origin:50% 50vh;animation:enter .8s var(--spring) backwards}
+  .brand {padding-inline:20px}
+  .wide-nav {display:flex;width:max(510px,41.67%);padding:0 20px;justify-content:space-between;font-weight:700;letter-spacing:.02em;font-size:14px;line-height:14px}
+  .wide-nav a {height:15px}
+  #menu,#toggle,.catalogue,body.page-work:not(.project) footer {display:none}
+  .stage {display:block;height:100dvh;position:relative;overflow:clip;touch-action:none;user-select:none;cursor:grab}
+  footer {padding:200px 40px 32px}
+  .signature {margin-left:-10px;gap:40px}
+  .footer-links {grid-template-columns:2fr 1fr 1fr;gap:0;margin:120px -20px}
+  .footer-links section {padding:0 20px}
+  .newsletter {grid-column:auto}
+  .newsletter input {font-size:14px}
+  .directory h2 {margin-bottom:24px}
+  .directory a {line-height:1.3}
+  .credits {grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-20px;gap:0}
+  .credits > div {padding-inline:20px}
+  .promotion {bottom:40px}
+  .preview {display:block}
+  .buy:hover span:first-child {transform:translateY(-40px)}
+  .buy:hover span+span {transform:none}
+
+}
+@media(min-width:1600px) {
+  :root {--card-title:36px;--foot-date:36px}
+  .center-label p {font-size:28px}
+  .caption {font-size:48px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important}
+  .entry img {clip-path:none}
+}
+::view-transition-old(root) {animation:leave .3s cubic-bezier(.8,0,1,1) both}
+::view-transition-new(root) {animation:enter .8s var(--spring) .3s both}
+@keyframes leave {to{opacity:0;transform:scale(.8)}}
+@keyframes enter {from{opacity:0;transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-old(root),::view-transition-new(root) {animation:none}
+}
+
+.tile::after {content:"";pointer-events:none;position:absolute;inset:46% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.32));opacity:0;transition:opacity .3s}
+.tile.ink-dark::after {background:linear-gradient(transparent,rgba(255,255,255,.36))}
+.tile:is(:hover,:focus-visible)::after {opacity:1}
+.caption {z-index:1;line-height:1.4;font-weight:750}
+.entry h2 {font-weight:720;letter-spacing:0}
+.entry img {border:1px solid #00000006}
+.byline {display:block;margin-top:12px;font-size:13px;color:#777}
+.preview img {transition:transform .55s var(--spring)}
+.preview:hover img {transform:scale(1.1)}
+.promotion {transition:opacity .3s}
+body:has(dialog[open]) .promotion {visibility:hidden}

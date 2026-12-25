@@ -2,8 +2,9 @@
   const $=s=>document.querySelector(s);
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   const wide=matchMedia('(min-width:1200px)');
-  const alt=['眨眼比出胜利手势','双手轻扶脸颊','略微侧头看向镜头','双臂交叉凝视镜头','微笑着挥手','笑着鼓掌','摊开双手','抬手挠头'];
-  const src=(n,ext='webp')=>'assets/studio/'+String(n+1).padStart(2,'0')+'.'+ext;
+  const stills=['evening-mail','night-drive','animated-study','wild-stride',
+    'sunset-1001','after-dark','bridal-mirror','moonlit-cat']
+    .map(slug=>collections.students.find(film=>film.slug===slug));
   const title=$('.st-lead h1');
   const logo=title.lastElementChild;
   function fit(){
@@ -15,9 +16,9 @@
   window.addEventListener('resize',fit);
   // Place each photograph where the pointer was. A fading frame stays still as the next arrives.
   const trail=$('.st-trail');
-  const frames=[4,1,7,3,6,5,2,0].map(i=>{
+  const frames=[0,1,7,3,6,5,2,4].map(i=>{
     const photo=new Image();
-    photo.src=src(i);photo.alt='';photo.style.opacity='0';
+    photo.src=stills[i].thumb;photo.alt='';photo.style.opacity='0';
     trail.append(photo);
     return photo;
   });
@@ -53,26 +54,25 @@
   const portrait=dialog.querySelector('img');
   let current=0,start;
   function select(n){
-    current=(n+8)%8;
-    portrait.src=src(current,'jpg');portrait.alt='吴芳，'+alt[current];
-    dialog.querySelector('output').textContent='0'+(current+1)+' / 08';
+    current=(n+stills.length)%stills.length;
+    const item=stills[current];
+    portrait.src=item.src;
+    portrait.alt=item.alt;
+    dialog.querySelector('strong').textContent=item.title;
+    dialog.querySelector('.pv-watch').href=pageHref('students/'+item.slug);
+    dialog.querySelector('output').textContent=String(current+1).padStart(2,'0')+' / '+String(stills.length).padStart(2,'0');
   }
   const columns=[];
-  const roles=[
-    ['商业摄影','人像与产品静物'],['视觉研发','布光与色彩管理'],
-    ['AI 影像','短剧与品牌短片'],['工作流设计','图像生成与渲染'],
-    ['短视频策划','汽车品牌新媒体'],['影像后期','剪辑与调色']
-  ];
-  const pairs=[[3,0],[7,1],[4,5],[2,6],[5,0],[6,1]];
+  const pairs=[[0,1],[5,2],[1,0],[4,1],[2,0],[6,2]];
   for(let i=0;i<3;i++){
     const col=document.createElement('div');col.className='st-column';
     for(const [index,hover] of pairs.slice(i*2,i*2+2)){
       const button=document.createElement('button');
+      const item=stills[index];
       button.type='button';button.className='st-photo';
-      const [field,role]=roles[i*2+col.children.length];
-      button.innerHTML='<img alt="吴芳，'+alt[index]+'" src="'+src(index)+'"><img alt="" src="'+src(hover)+'"><span><strong>'+field+'</strong><small>吴芳 · '+role+'</small></span>';
-      button.addEventListener('click',e=>{
-        select(e.detail&&matchMedia('(hover:hover)').matches?hover:index);
+      button.innerHTML='<img alt="" src="'+item.thumb+'"><img alt="" src="'+item.shots[hover].src+'"><span><strong>'+item.title+'</strong><small>'+[item.author,item.field].filter(Boolean).join(' · ')+'</small></span>';
+      button.addEventListener('click',()=>{
+        select(index);
         dialog.showModal();
       });
       col.append(button);

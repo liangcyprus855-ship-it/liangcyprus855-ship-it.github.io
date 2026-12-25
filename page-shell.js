@@ -23,7 +23,7 @@
     <div class="signature"><a href="${pageHref('home')}" aria-label="CGWANG 首页"><span>CGWANG®</span></a><span>© 2021–26</span></div>
     <div class="footer-links">
       <section class="newsletter">
-        <p>我是吴芳，做商业摄影、AI 影像和创作工具。Work 收录我的图像和短片，Students 展示学生作品。</p>
+        <p>CGWANG 王氏教育厦门校区作品集。浏览 Work 中的图像与短片精选，或进入 Students 观看学生作品。</p>
         <form role="search">
           <input type="search" aria-label="搜索作品" placeholder="搜索作品、系列或类别" autocomplete="off" maxlength="50">
           <button type="submit" aria-label="查找作品"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
@@ -56,7 +56,7 @@
   if(!isWork || /\/(?:work|students)\/[a-z0-9-]+(?:\/index\.html|\/)?$/.test(location.pathname) || location.search.includes('project=')){
     const clock=document.createElement('div');
     clock.className='site-time';
-    clock.innerHTML='<span>BEIJING, CN</span><time></time>';
+    clock.innerHTML='<span>XIAMEN, CN</span><time></time>';
     document.body.append(clock);
     const formatter=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:true});
     const tick=()=>clock.lastChild.textContent=formatter.format(new Date());

@@ -9,8 +9,9 @@
   ];
   for(const [at,slug] of positions) work.splice(at,0,bySlug.get(slug));
   const students = [
-    'moonlit-cat','shadow-stage','night-drive','cats-out-west','dragon-terraces',
-    'after-dark','yellow-flag','lambs-dream','wild-stride','bridal-mirror','frenzy'
+    'evening-mail','night-drive','moonlit-cat','after-dark','animated-study',
+    'wild-stride','frenzy','lambs-dream','dragon-terraces','bridal-mirror',
+    'sunset-1001','shadow-stage','yellow-flag','cats-out-west'
   ].map(slug=>bySlug.get(slug));
   window.collections = {work,students};
   window.filmTime = seconds => {

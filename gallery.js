@@ -3,7 +3,7 @@ function mountGallery(stage, projects, projectHref, reduce) {
   const student = document.body.dataset.page==='students';
   const stepX = 660, stepY = student ? 674 : 780, slant = student ? 226 : 292;
   // Each column advances by a stride coprime to its collection's length.
-  const stride = student ? 4 : 6;
+  const stride = student ? 5 : 6;
   const saved = history.state?.gallery;
   const x = Number.isFinite(saved?.x) ? saved.x : 0;
   const y = Number.isFinite(saved?.y) ? saved.y : 0;
@@ -17,7 +17,7 @@ function mountGallery(stage, projects, projectHref, reduce) {
   // These rings separate each series across the three closest tile directions.
   const images = new Map(projects.filter(p=>!p.video).map(p=>[p.id,p]));
   const imageOrder = [42,29,52,44,11,37,14,35,41,34,54,12,51,45,18,49,38,33,43,15,31,13,36,46,53,40,48,39,28,17,32,55,10,47,16,50,30];
-  const items = student ? [0,5,6,7,2,3,4,9,10,1,8].map(i=>projects[i]) : imageOrder.map(id=>images.get(id));
+  const items = student ? [0,3,2,5,10,7,6,9,8,13,4,1,12,11].map(i=>projects[i]) : imageOrder.map(id=>images.get(id));
   if(!student) {
     const spots=[5,9,13,18,22,26,31,35,39,43];
     projects.filter(p=>p.video).forEach((p,i)=>items.splice(spots[i],0,i===0?{...p,dy:38}:p));

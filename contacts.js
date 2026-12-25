@@ -13,24 +13,24 @@
   if (talk) {
     const heading = document.body.dataset.page === 'contact' ? 'h1' : 'h2';
     talk.innerHTML = `
-      ${sideLink('studio', 'Studio', '我是吴芳，从商业摄影、短视频制作，走到 AI 影像和工作流设计。')}
+      ${sideLink('studio', 'Studio', '想了解王氏教育厦门校区的课程，或聊聊你感兴趣的作品？欢迎留言。')}
       <div class="ct-column">
         <${heading} class="ct-heading">Let’s Talk!</${heading}>
         <form class="ct-form" id="project-form">
           <div class="ct-line">
-            <span>你好，CGWANG® 吴芳，我叫</span>
+            <span>厦门校区的老师，您好！我叫</span>
             <input name="name" autocomplete="name" aria-label="你的姓名" placeholder="你的姓名 *" required maxlength="100">
             <span>来自</span>
-            <input name="company" autocomplete="organization" aria-label="公司或团队" placeholder="公司或团队" maxlength="160">
+            <input name="company" autocomplete="organization" aria-label="学校或单位" placeholder="学校或单位（选填）" maxlength="160">
             <span class="ct-stop">。</span>
           </div>
           <div class="ct-line">
-            <span>这次想和你一起完成的项目是</span>
-            <textarea name="message" maxlength="3000" aria-label="项目内容" placeholder="项目内容 *" rows="5" required></textarea>
-            <span>预计项目预算为</span>
+            <span>我想咨询或交流的内容是</span>
+            <textarea name="message" maxlength="3000" aria-label="留言内容" placeholder="课程咨询、作品交流或项目合作 *" rows="5" required></textarea>
+            <span>项目合作预算</span>
             <label class="ct-select">
-              <select name="budget" aria-label="项目预算" required>
-                <option value="" selected disabled>选择预算 *</option>
+              <select name="budget" aria-label="项目预算（选填）">
+                <option value="" selected>选择预算（选填）</option>
                 <option>5,000 元以内</option>
                 <option>5,000–20,000 元</option>
                 <option>20,000–50,000 元</option>
@@ -38,20 +38,20 @@
                 <option>预算待商议</option>
               </select>
             </label>
-            <span>希望开始的时间是</span>
+            <span>希望开始的时间</span>
             <label class="ct-select ct-start">
-              <select name="start" aria-label="开始时间" required>
-                <option value="" selected disabled>选择开始时间 *</option>
+              <select name="start" aria-label="开始时间（选填）">
+                <option value="" selected>选择开始时间（选填）</option>
                 <option>尽快开始</option>
                 <option>下个月</option>
-                <option>按你的档期安排</option>
+                <option>时间待商议</option>
               </select>
             </label><span class="ct-stop">。</span>
           </div>
           <div class="ct-line">
             <span>可以通过这个邮箱联系我</span>
             <input name="email" type="email" autocomplete="email" aria-label="你的邮箱" placeholder="邮箱 *" required maxlength="254">
-            <span class="ct-stop">。</span><span>期待你的回复！</span>
+            <span class="ct-stop">。</span><span>期待您的回复！</span>
           </div>
           <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="ct-send">
@@ -72,14 +72,14 @@
     direct.textContent = recipient;
     direct.href = 'mailto:' + recipient;
     form.querySelector('.ct-notice').textContent = online
-      ? '点击「联系我」，表单内容将通过 FormSubmit 转发给吴芳。'
+      ? '点击「联系我」，FormSubmit 会将你的留言转发至上方邮箱。'
       : '点击「联系我」会打开邮件应用，请在应用中确认发送。';
     function messageFor(v) {
       return [
-        '你好，吴芳。我是' + v.name + (v.company ? '，来自' + v.company : '') + '。',
+        '王氏教育厦门校区的老师，您好！我是' + v.name + (v.company ? '，来自' + v.company : '') + '。',
         '', v.message, '',
-        '项目预算　' + v.budget,
-        '开始时间　' + v.start,
+        '项目预算　' + (v.budget || '未填写'),
+        '开始时间　' + (v.start || '未填写'),
         '联系邮箱　' + v.email
       ].join('\r\n');
     }
@@ -103,7 +103,7 @@
         }
       }
       const v = Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));
-      const subject = 'CGWANG · 项目咨询';
+      const subject = 'CGWANG 王氏教育厦门校区 · 咨询与交流';
       const body = messageFor(v);
       direct.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       if(!online) {
@@ -165,7 +165,7 @@
 
   if (notes) {
     notes.innerHTML = `
-      ${sideLink('feed','Read All','从林间的光斑到红瓶上的绳结，我把取景、用光和后期的思路写进了手记。')}
+      ${sideLink('feed','Read All','林间的光斑怎么取景？红瓶上的绳结怎样布光？创作手记里有具体的画面分析。')}
       <div class="ct-column">
         <h2 class="ct-notes-title">Studio Notes</h2>
         <div class="ct-cards"></div>

@@ -18,19 +18,19 @@
 .st-link:hover span,.st-more a:hover span {transform:translateX(7px)}
 .st-aside .st-link:hover span {transform:translateY(5px)}
 .st-trail {position:absolute;inset:0 0 auto;height:66svh;z-index:3;pointer-events:none}
-.st-trail img {width:292px;height:400px;position:absolute;object-fit:cover;pointer-events:none;will-change:opacity}
+.st-trail img {width:min(32vw,440px);height:auto;aspect-ratio:16/10;position:absolute;object-fit:cover;pointer-events:none;will-change:opacity}
 .st-people {position:relative;isolation:isolate}
 .st-mask {height:80px;position:sticky;top:0;z-index:2;background:#fff}
 .st-statement {position:sticky;top:0;min-height:100svh;padding:120px 40px 0}
 .st-statement h2 {font-weight:700;line-height:1.25;font-size:64px;letter-spacing:-.04em;text-indent:calc((100vw - 40px)/6);text-wrap:pretty}
 .st-grid {position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:0 40px;padding-top:300px}
 .st-column {display:flex;flex-direction:column;gap:40px;will-change:transform}
-.st-photo {position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:427/566;text-align:left;background:#e4e9eb;isolation:isolate;color:white}
+.st-photo {position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:5/4;text-align:left;background:#e4e9eb;isolation:isolate;color:white}
 .st-photo img,.st-feature img {width:100%;height:100%;object-fit:cover;transition:transform .65s var(--spring)}
 .st-photo img+img {position:absolute;inset:0;opacity:0;transition:opacity .12s}
 .st-photo:is(:hover,:focus-visible) img+img {opacity:1}
 .st-photo:hover img {transform:scale(1.03)}
-.st-photo::after {content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#0006)}
+.st-photo::after {content:"";position:absolute;inset:42% 0 0;background:linear-gradient(transparent,#000b)}
 .st-photo>span {position:absolute;inset:auto 24px 24px;z-index:1}
 .st-photo strong,.st-feature strong {font-size:48px;line-height:1.2;letter-spacing:-.02em;font-weight:700;display:block}
 .st-photo small {display:block;font-size:20px;line-height:1.6;margin-top:6px}
@@ -72,7 +72,7 @@
 .st-marquee div {display:flex;white-space:nowrap;width:max-content;font-size:var(--h1);font-weight:800;line-height:1;letter-spacing:-.05em;animation:st-ticker 23s infinite linear}
 .st-marquee div:first-child {color:#f7f7f7;margin-bottom:16px;animation-direction:reverse}
 @keyframes st-ticker {to{transform:translateX(-50%)}}
-.st-feature a {width:calc((100vw - 40px)/3 - 40px);aspect-ratio:427/566;display:block;position:relative;overflow:clip}
+.st-feature a {width:calc((100vw - 40px)/3 - 40px);aspect-ratio:5/4;display:block;position:relative;overflow:clip}
 .st-feature a:hover img {transform:scale(1.12)}
 .st-feature strong {position:absolute;left:24px;bottom:24px;color:white;opacity:0;transform:translateY(100%);transition:opacity .3s,transform .6s var(--spring)}
 .st-feature a:is(:hover,:focus-visible) strong {opacity:1;transform:none}
@@ -120,7 +120,7 @@
  .page-studio {--g:10px;--inset:20px;--quote:clamp(29px,9.2vw,36px);--h1:min(80px,19vw)}
  .st-intro {display:block}
  .st-lead {padding-top:120px}
- .st-trail img {width:146px;height:200px}
+ .st-trail img {width:48vw}
  .st-copy {line-height:1.7}
  .st-mask {height:64px}
  .st-statement {padding:64px 20px 0}
@@ -150,4 +150,21 @@
  .st-statement {position:relative;min-height:0}
  .st-grid {padding-top:100px}
  .st-column {transform:none!important}
+}
+
+.st-lead h1 span:first-child {font-size:.59em;letter-spacing:-.045em}
+.st-lead h1 {line-height:.96}
+.st-photo strong {font-size:clamp(24px,2.25vw,42px)}
+.st-photo small {font-size:clamp(14px,1.1vw,19px)}
+.pv-watch {text-decoration:underline;text-underline-offset:4px}
+.pv-watch:hover {color:#ccc}
+.portrait-viewer strong {font-size:clamp(16px,2vw,25px)}
+@media(max-width:809px){
+  .st-photo {aspect-ratio:4/3}
+  .st-photo strong {font-size:min(7.5vw,38px)}
+  .st-photo>span {inset:auto 18px 18px}
+  .portrait-viewer>div {gap:6px;font-size:14px;padding:0 12px}
+  .portrait-viewer strong {flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .portrait-viewer img {padding-bottom:68px}
+  .pv-watch {position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:10px 12px}
 }

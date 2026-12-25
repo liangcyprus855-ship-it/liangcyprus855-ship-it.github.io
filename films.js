@@ -40,7 +40,7 @@ window.films = [
         "src": "assets/films/the-ring-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "北面 · 群山之间",
@@ -83,7 +83,7 @@ window.films = [
         "src": "assets/films/between-peaks-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "楼宇之间的十秒",
@@ -126,7 +126,7 @@ window.films = [
         "src": "assets/films/freefall-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "从雨巷到婚礼",
@@ -169,7 +169,7 @@ window.films = [
         "src": "assets/films/from-rain-to-vows-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "特仑苏 · 奶牛的菜单",
@@ -212,7 +212,7 @@ window.films = [
         "src": "assets/films/pasture-menu-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "美团闪送 · 开会前的急件",
@@ -255,7 +255,7 @@ window.films = [
         "src": "assets/films/rush-delivery-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "喜羊羊 · 一键开席",
@@ -298,7 +298,7 @@ window.films = [
         "src": "assets/films/feast-in-flight-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "喜羊羊 · 双狮闹新春",
@@ -341,7 +341,7 @@ window.films = [
         "src": "assets/films/twin-lions-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "五百阳光的彩礼",
@@ -384,7 +384,7 @@ window.films = [
         "src": "assets/films/sunshine-dowry-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "长安的荔枝",
@@ -427,7 +427,7 @@ window.films = [
         "src": "assets/films/lychees-of-changan-2.webp"
       }
     ],
-    "author": "吴芳"
+    "author": ""
   },
   {
     "title": "月下灵猫",
@@ -484,7 +484,7 @@ window.films = [
     "note": "两块虚焦的岩石之间，她停下脚步向远处看。镜头再退远一些，石头显出完整的轮廓，她独自站在最高的一点。",
     "accent": "走出那束灯光，山路才刚开始。",
     "alt": "金色的夕阳穿过枝叶，身穿蓝色外套的女子背对镜头，望向层叠的山谷。",
-    "author": "",
+    "author": "戴丽娟",
     "section": "students",
     "video": "assets/films/s-f1f922c02e.mp4",
     "duration": 60.65,
@@ -570,7 +570,7 @@ window.films = [
     "note": "贴着车轮看，路面飞快地向后滑。下一镜只留下一条空桥，左右两排路灯从远处接连掠过，车速仍能从光里读出来。",
     "accent": "夜雾里，先认出一线车灯。",
     "alt": "银色汽车迎面驶上夜间的斜拉桥，白色前灯照亮路面，桥索在车身两侧展开。",
-    "author": "",
+    "author": "戴丽娟",
     "section": "students",
     "video": "assets/films/s-616d4e507d.mp4",
     "duration": 60.186,
@@ -899,6 +899,135 @@ window.films = [
         "at": 156.6,
         "label": "新娘过火盆",
         "src": "assets/films/bridal-mirror-2.webp"
+      }
+    ]
+  },
+  {
+    "title": "晚风收件处",
+    "slug": "evening-mail",
+    "field": "奇幻动画",
+    "series": "海边来信",
+    "subject": "一封会发光的信",
+    "description": "海边的收件处快要打烊，少女发现桌上多了一颗蓝色光球。她和一只会飞的小水母穿过亮起路灯的街巷，把这封特别的信送到一位老人的窗前。",
+    "focus": "沿着山坡望下去，港口尽头立着一座灯塔。镜头顺着石板路转进木屋，落到一排排信格前。等到少女走出门，熟悉的灯塔已经在夜色里亮了起来。",
+    "detail": "老人手里的相框只露出两张小小的脸。窗台上的蓝光一闪，海面变成金色，那两个人就站在沙滩上。镜头再切回来，老人镜片下多了一滴泪。",
+    "note": "试着只看这封信经过的几双手。少女用两只手小心地捧起它，老人伸出一根手指，停在将要碰到它的地方。两个动作之间，藏着收信人迟迟没有说出口的话。",
+    "accent": "信落在窗台上，海边又有了两个人。",
+    "alt": "身穿浅黄色外套的少女与一只发光的小水母对望，远处是夜色中的海边灯塔。",
+    "author": "郑雨诗",
+    "section": "students",
+    "video": "assets/films/evening-mail.mp4",
+    "duration": 144.172971,
+    "width": 854,
+    "height": 480,
+    "w": 528,
+    "h": 296.77,
+    "dx": 0,
+    "dy": 0,
+    "ink": "white",
+    "src": "assets/films/evening-mail-poster.webp",
+    "thumb": "assets/films/evening-mail-thumb.webp",
+    "shots": [
+      {
+        "at": 14.0,
+        "label": "坡顶收件处",
+        "src": "assets/films/evening-mail-0.webp"
+      },
+      {
+        "at": 95.0,
+        "label": "窗台上的蓝光",
+        "src": "assets/films/evening-mail-1.webp"
+      },
+      {
+        "at": 104.0,
+        "label": "重逢在落日下",
+        "src": "assets/films/evening-mail-2.webp"
+      }
+    ]
+  },
+  {
+    "title": "第1001次日落",
+    "slug": "sunset-1001",
+    "field": "科幻短片",
+    "series": "末日寓言",
+    "subject": "观测站里的最后一朵花",
+    "description": "风沙包围着四号观测站，老人守着玻璃罩里一株尚未开花的植物。一个提着金属箱的特遣员闯进来，两人为了这朵花起了冲突。千次日落过去，花苞终于有了动静。",
+    "focus": "从荒原上看，半球形的观测站像一只扣在地上的玻璃罩。推开门，站里还有一只更小的罩子。两个相似的轮廓，把风沙中的建筑和花苞放在了同一个故事里。",
+    "detail": "门边的红灯先亮，接着一团暗红色的烟涌进来。画面左侧，叶片还透着青绿。只看这两种颜色，就能分辨出危险从哪里来，老人又在守着什么。",
+    "note": "花开的一刻，镜头凑近去看花瓣间的亮光。到了片尾，观测站缩成荒原上的一个小点，同样的光却铺满了天空。这一近一远，让花开的动静传到了穹顶之外。",
+    "accent": "一朵花在玻璃罩里开，光却照到了荒原上。",
+    "alt": "暖光穿过玻璃罩，照亮蓝绿色的半透明叶片和垂在茎端的白色花苞。",
+    "author": "许鑫阳",
+    "section": "students",
+    "video": "assets/films/sunset-1001.mp4",
+    "duration": 443.013991,
+    "width": 854,
+    "height": 480,
+    "w": 528,
+    "h": 296.77,
+    "dx": 0,
+    "dy": 0,
+    "ink": "white",
+    "src": "assets/films/sunset-1001-poster.webp",
+    "thumb": "assets/films/sunset-1001-thumb.webp",
+    "shots": [
+      {
+        "at": 76.7,
+        "label": "警灯亮起",
+        "src": "assets/films/sunset-1001-0.webp"
+      },
+      {
+        "at": 299.0,
+        "label": "装置前的停顿",
+        "src": "assets/films/sunset-1001-1.webp"
+      },
+      {
+        "at": 426.0,
+        "label": "穹顶上的光",
+        "src": "assets/films/sunset-1001-2.webp"
+      }
+    ]
+  },
+  {
+    "title": "掌心的余晖",
+    "slug": "animated-study",
+    "field": "奇幻动画",
+    "series": "城市异想",
+    "subject": "放学路上的影子",
+    "description": "手机显示傍晚五点四十六分。放学路上，少女发现脚边的影子站了起来，掌心也长出了金色的纹路。她抬手试探，面前那个高大的黑影竟也伸出了手。",
+    "focus": "从教室走出来，少女的影子长长地拖在脚边。镜头贴近鞋底，跟着她一步步走下斜坡。等那片黑色从地面撑起身体，视角也随之抬高，直到少女得仰头才能看清它。",
+    "detail": "掌心的金线沿着指缝分开，黑影身上的紫雾往后飘散。两只手越靠越近，街道和建筑渐渐被白光淹没，只剩一明一暗的指尖。",
+    "note": "片头和片尾都从背后看这条下坡路。第一次，少女独自走向远处的晚霞。最后，黑影停在她身旁，两个身影一起望向天空中刚刚出现的漩涡。",
+    "accent": "放学时，影子还在脚下。天黑前，它已站到身旁。",
+    "alt": "短发少女举起发光的手掌，金色光环挡住迎面扑来的紫黑色烟雾。",
+    "author": "王清瑜",
+    "section": "students",
+    "video": "assets/films/animated-study.mp4",
+    "duration": 153.43746,
+    "width": 854,
+    "height": 480,
+    "w": 528,
+    "h": 296.77,
+    "dx": 0,
+    "dy": 0,
+    "ink": "white",
+    "src": "assets/films/animated-study-poster.webp",
+    "thumb": "assets/films/animated-study-thumb.webp",
+    "shots": [
+      {
+        "at": 34.0,
+        "label": "掌心生出金线",
+        "src": "assets/films/animated-study-0.webp"
+      },
+      {
+        "at": 90.0,
+        "label": "两只手靠近",
+        "src": "assets/films/animated-study-1.webp"
+      },
+      {
+        "at": 152.4,
+        "label": "并肩望向漩涡",
+        "src": "assets/films/animated-study-2.webp"
       }
     ]
   }

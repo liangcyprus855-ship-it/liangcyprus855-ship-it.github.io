@@ -16,10 +16,10 @@
   align();
 
   const services = [
-    ['拍摄产品时，我先看光落在什么材质上。玻璃需要一条清晰的亮边，绒布则适合用侧光照出纤维。',['商业摄影','静物布光','产品渲染','局部精修','色彩管理']],
-    ['我从剧本里拆出人物和动作，画好每一场戏的关键帧，再逐个镜头制作 AI 短剧与品牌短片。',['剧本拆解','人物设定','分镜设计','动态生成','剪辑调色']],
-    ['做汽车品牌的新媒体内容时，我会剪出几种不同的开场，比较哪一版能让观众在前三秒留下来。',['选题策划','脚本撰写','展厅实拍','短视频剪辑','内容运营']],
-    ['配音、字幕和镜头需要反复对齐。我用代码把这些步骤串起来，让一套视频模板可以适配多条内容。',['Python','React','Remotion','语音合成','批量渲染']]
+    ['AI 短剧与漫剧。从一段对白开始，把人物的动作和停顿画进分镜，让前后两个镜头接得上。',['剧本拆解','角色设定','分镜设计','AI 影像','剪辑配音']],
+    ['影视制作。同一场追逐，先听见脚步声，还是先看见转角的人？试着换一次剪辑顺序。',['镜头语言','视频剪辑','视效合成','声音设计','调色']],
+    ['游戏设计。给角色做一件常用的道具。轮廓要一眼认得出，表面的磨损也要符合使用习惯。',['游戏模型','道具设计','材质贴图','场景搭建','游戏特效']],
+    ['数字绘画。把角色放进熟悉的场景，用姿态、配色和光影交代人物的性格。',['造型基础','色彩练习','角色原画','场景概念','插画设计']]
   ];
   one('.hm-service-list').innerHTML = services.map(([copy,tags],i) =>
     '<article><span>'+String.fromCharCode(65+i)+' /</span><div><h3>'+copy+'</h3><div>'+tags.map(t=>'<b>'+t+'</b>').join('')+'</div></div></article>').join('');
@@ -116,14 +116,24 @@
   show(0);
 
   const plans = [
-    ['产品质感渲染','让产品的轮廓、标签和反光适应不同的环境光。','2024.08','11',['主体轮廓保护','环境光融合','光影重建','局部材质精修','分块放大','棚拍模板'],['ComfyUI','Flux / SDXL','Depth','Canny','IC-Light','Tiled Upscale']],
-    ['短视频自动制作','从结构化文案开始，逐条生成配音、字幕和镜头。','2024.04','07',['脚本扩写','多角色配音','字幕同步','镜头推拉','转场设计','批量输出'],['TypeScript','React','Remotion','LiteLLM','Doubao Voice','TTS']],
-    ['跨平台内容分发','在同一窗口整理不同平台的素材、标签和发布计划。','2024.01','03',['批量导入','多平台标题','话题标签','定时队列','草稿管理','执行记录'],['Python','PySide6','Playwright','桌面客户端','浏览器自动化','任务调度']]
+    ['evening-mail',['人物出场','场景色调','情绪变化']],
+    ['night-drive',['车灯与轮廓','运动方向','剪辑节拍']],
+    ['bridal-mirror',['服饰细节','视线衔接','竖屏构图']]
   ];
   const toggles=all('.hm-switch button');
   function setPlan(i) {
     toggles.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-    one('.hm-plan-list').innerHTML=plans.map(row=>'<article><h3>'+row[0]+'</h3><p>'+row[1]+'</p><ul>'+row[4+i].map(tag=>'<li>'+tag+'</li>').join('')+'</ul><small>PROJECT PERIOD</small><strong>'+row[2]+' <span>— '+row[3]+'</span></strong></article>').join('');
+    one('.hm-plan-list').innerHTML=plans.map(([slug,points])=>{
+      const film=collections.students.find(p=>p.slug===slug);
+      const tags=i?points:film.shots.map(s=>s.label);
+      return `<article>
+        <h3><a href="${pageHref('students/'+slug)}">${film.title}</a></h3>
+        <p>${film.description}</p>
+        <ul>${tags.map(t=>'<li>'+t+'</li>').join('')}</ul>
+        <small>${film.field}　/　${film.author}</small>
+        <a class="hm-film-link" href="${pageHref('students/'+slug)}">观看短片　${filmTime(film.duration)}</a>
+      </article>`;
+    }).join('');
   }
   toggles.forEach((b,i)=>b.onclick=()=>setPlan(i));
   setPlan(0);

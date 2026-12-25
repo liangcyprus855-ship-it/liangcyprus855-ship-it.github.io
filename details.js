@@ -146,9 +146,9 @@
     const related = item.video ? [] : projects.filter(p=>!p.video && p.series===item.series && p!==item).sort((a,b)=>rank(a)-rank(b));
     const tags=[item.field,item.subject,item.series].filter((x,i,a)=>a.indexOf(x)===i);
     const copy=(text,n)=>'<section class="detail-grid detail-copy"><div><p>'+esc(text)+'</p></div><h3 aria-hidden="true">/ '+n+'</h3></section>';
-    const credit=student?(item.author||'学生作品'):'吴芳';
+    const credit=student?(item.author||'学生作品'):'王氏教育厦门校区';
     const metrics=item.video ? [
-      [number(index+1)+' / '+projects.length,student?'学生作品':'个人作品'],
+      [number(index+1)+' / '+projects.length,student?'学生作品':'创作案例'],
       [filmTime(item.duration),'影片时长'],
       [item.width>item.height?'横屏':'竖屏','画幅'],
       [item.field,'作品类型']
@@ -167,7 +167,7 @@
         <section class="detail-grid detail-intro ${item.width>item.height?'landscape':''}">
           ${item.video?playerMarkup(item):`<button class="detail-cover" data-zoom="main" aria-label="放大查看${esc(item.title)}">${photo(item,true)}</button>`}
           <div class="detail-info">
-            <div>${item.video?`<div class="film-byline">${student?'学生作品':'个人作品'}　/　${esc(item.author||item.field)}　·　${filmTime(item.duration)}</div>`:''}<h1>${esc(item.title)}</h1><p>${esc(item.description)}</p></div>
+            <div>${item.video?`<div class="film-byline">${student?'学生作品':'创作案例'}　/　${esc(student&&item.author||item.field)}　·　${filmTime(item.duration)}</div>`:''}<h1>${esc(item.title)}</h1><p>${esc(item.description)}</p></div>
             <section><p class="detail-services">${tags.map(esc).join('　/　')}</p>
               ${item.video?'':`<div class="detail-actions">
                 <button data-zoom="main">查看大图 ↗</button>
@@ -187,7 +187,7 @@
         </section>
         <section class="detail-grid detail-credits">
           <div><p>${esc(credit)}　/　CGWANG®<br>${esc(item.field)}　·　${esc(item.series)}</p>
-          <a href="${pageHref(student?'students':'studio')}"><span>${student?'Students':'About Me'}</span><span>→</span></a></div>
+          <a href="${pageHref(student?'students':'studio')}"><span>${student?'Students':'Xiamen Campus'}</span><span>→</span></a></div>
           ${related.length>3?'<nav class="series-others" aria-label="同系列其他作品">'+related.slice(3).map(p=>'<a href="'+esc(projectHref(p.slug))+'">'+esc(p.title)+' ↗</a>').join('')+'</nav>':''}
         </section>
       </article>

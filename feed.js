@@ -57,7 +57,7 @@
   function article() {
     document.body.classList.add('feed-detail');
     const note=notes[index], p=projects.get(note.id);
-    document.title=note.title+' · 吴芳 / CGWANG';
+    document.title=note.title+' · CGWANG 王氏教育厦门校区';
     const wrap=tag('article','feed-article');
     const count=tag('div','feed-count');
     count.append(tag('div','',notes.length-index+' / '+notes.length));
@@ -71,7 +71,7 @@
     first.append(tag('p','',note.lead),tag('p','',p.focus),tag('span','feed-section-tag','/ A'));
     const quote=tag('blockquote','feed-pull',note.quote);
     const last=tag('section','feed-text');
-    const relatedWork=tag('a','feed-related','吴芳　/　《'+p.title+'》 ↗');
+    const relatedWork=tag('a','feed-related','查看作品《'+p.title+'》 ↗');
     relatedWork.href=href('work/'+p.slug);
     last.append(tag('p','',p.detail),tag('p','',note.close),relatedWork,tag('span','feed-section-tag','/ B'));
     const more=tag('section','feed-read-more');
@@ -93,7 +93,7 @@
   function list() {
     const wrap=tag('section','feed-list');
     const intro=tag('div','feed-list-intro');
-    intro.append(tag('h1','','Studio Notes'),tag('p','feed-summary','我是吴芳。从商业摄影到短视频制作，再到搭建 AI 视觉工作流，我把每件作品里关于构图、用光和剪辑的取舍写在这里。'));
+    intro.append(tag('h1','','Studio Notes'),tag('p','feed-summary','CGWANG 王氏教育厦门校区创作手记。跟着 11 个案例，看看树影怎样引导视线、提包的动作该在哪里剪，以及一只背包怎样改变角色的故事。'));
     const body=tag('div','feed-entries');
     body.append(tag('div','feed-mask'),...notes.map((n,i)=>card(n,i===0)));
     wrap.append(intro,body);
@@ -102,7 +102,7 @@
   }
   function ticker() {
     const board=tag('section','feed-ticker');
-    board.setAttribute('aria-label','吴芳的创作手记');
+    board.setAttribute('aria-label','CGWANG 王氏教育厦门校区创作手记');
     main.append(board);
     const columns=[50,-75,25].map((speed,i)=>{
       const lane=tag('div','feed-lane');
